@@ -1,5 +1,8 @@
 package io.github.ronycce445.stocklite.category.service;
 
+import io.github.ronycce445.stocklite.category.dto.CategoryRequest;
+import io.github.ronycce445.stocklite.category.dto.CategoryResponse;
+import io.github.ronycce445.stocklite.category.entity.Category;
 import io.github.ronycce445.stocklite.category.repository.CategoryRepository;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +15,27 @@ public class CategoryService {
     public CategoryService(CategoryRepository categoryRepository) {
         this.categoryRepository = categoryRepository;
 
+    }
+
+
+
+    public CategoryResponse createCategory(CategoryRequest request) {
+
+        if (categoryRepository.existsByName(request.getName())) {
+            throw new IllegalArgumentException("Category already exists");
+        }
+
+        Category category = new Category();
+        category.setName(request.getName());
+        category.setDescription(request.getDescription());
+
+        Category savedCategory = categoryRepository.save(category);
+
+        return new CategoryResponse(
+                savedCategory.getId(),
+                savedCategory.getName(),
+                savedCategory.getDescription()
+        );
     }
 
 
