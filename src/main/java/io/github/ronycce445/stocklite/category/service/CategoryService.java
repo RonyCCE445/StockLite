@@ -7,6 +7,8 @@ import io.github.ronycce445.stocklite.category.repository.CategoryRepository;
 import io.github.ronycce445.stocklite.exception.DuplicateResourceException;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 
 @Service
 public class CategoryService {
@@ -37,6 +39,19 @@ public class CategoryService {
                 savedCategory.getName(),
                 savedCategory.getDescription()
         );
+
+
+    }
+
+    public List<CategoryResponse> getAllCategories() {
+        return categoryRepository.findAll()
+                .stream()
+                .map(category -> new CategoryResponse(
+                        category.getId(),
+                        category.getName(),
+                        category.getDescription()
+                ))
+                .toList();
     }
 
 
